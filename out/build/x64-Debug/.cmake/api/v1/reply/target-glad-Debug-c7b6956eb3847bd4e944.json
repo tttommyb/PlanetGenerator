@@ -59,23 +59,23 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/OpenGLTemplate/external/glad/include"
+					"path" : "C:/dev/PlanetGenerator/external/glad/include"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/OpenGLTemplate/external/glm"
+					"path" : "C:/dev/PlanetGenerator/external/glm"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/OpenGLTemplate/external/imgui"
+					"path" : "C:/dev/PlanetGenerator/external/imgui"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/OpenGLTemplate/external/stb"
+					"path" : "C:/dev/PlanetGenerator/external/stb"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/OpenGLTemplate/src"
+					"path" : "C:/dev/PlanetGenerator/src"
 				}
 			],
 			"language" : "C",

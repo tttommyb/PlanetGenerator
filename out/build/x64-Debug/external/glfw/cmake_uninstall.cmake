@@ -1,9 +1,9 @@
 
-if (NOT EXISTS "C:/dev/OpenGLTemplate/out/build/x64-Debug/external/glfw/install_manifest.txt")
-    message(FATAL_ERROR "Cannot find install manifest: \"C:/dev/OpenGLTemplate/out/build/x64-Debug/external/glfw/install_manifest.txt\"")
+if (NOT EXISTS "C:/dev/PlanetGenerator/out/build/x64-Debug/external/glfw/install_manifest.txt")
+    message(FATAL_ERROR "Cannot find install manifest: \"C:/dev/PlanetGenerator/out/build/x64-Debug/external/glfw/install_manifest.txt\"")
 endif()
 
-file(READ "C:/dev/OpenGLTemplate/out/build/x64-Debug/external/glfw/install_manifest.txt" files)
+file(READ "C:/dev/PlanetGenerator/out/build/x64-Debug/external/glfw/install_manifest.txt" files)
 string(REGEX REPLACE "\n" ";" files "${files}")
 
 foreach (file ${files})

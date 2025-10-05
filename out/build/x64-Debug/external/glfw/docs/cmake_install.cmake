@@ -1,8 +1,8 @@
-# Install script for directory: C:/dev/OpenGLTemplate/external/glfw/docs
+# Install script for directory: C:/dev/PlanetGenerator/external/glfw/docs
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "C:/dev/OpenGLTemplate/out/install/x64-Debug")
+  set(CMAKE_INSTALL_PREFIX "C:/dev/PlanetGenerator/out/install/x64-Debug")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
