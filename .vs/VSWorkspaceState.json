@@ -7,8 +7,12 @@
   },
   "ExpandedNodes": [
     "",
+    "\\external",
+    "\\external\\imgui",
+    "\\external\\imgui\\examples",
+    "\\external\\imgui\\examples\\example_allegro5",
     "\\src"
   ],
-  "SelectedNode": "\\CMakeLists.txt",
+  "SelectedNode": "\\src\\main.cpp",
   "PreviewInSolutionExplorer": false
 }
