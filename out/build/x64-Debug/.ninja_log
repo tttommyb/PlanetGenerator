@@ -1,0 +1,27 @@
+# ninja log v6
+84	559	7813682471150866	external/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.obj	ae15a09fc93955f6
+41	572	7813682470720490	external/glfw/src/CMakeFiles/glfw.dir/monitor.c.obj	e4938ee7f0adb56b
+49	577	7813682470805675	external/glfw/src/CMakeFiles/glfw.dir/platform.c.obj	5918236bc7e5dde3
+35	583	7813682470661070	external/glfw/src/CMakeFiles/glfw.dir/input.c.obj	ccea3f298dc23e6f
+27	588	7813682470590530	external/glfw/src/CMakeFiles/glfw.dir/init.c.obj	abfcfdf6f1e9a3c1
+138	591	7813682471696003	external/glfw/src/CMakeFiles/glfw.dir/wgl_context.c.obj	8dc1e38484128fca
+118	595	7813682471496018	external/glfw/src/CMakeFiles/glfw.dir/win32_init.c.obj	4cd5f02f008f68d7
+18	599	7813682470500479	external/glfw/src/CMakeFiles/glfw.dir/context.c.obj	6f9b8f6e0a08367c
+95	602	7813682471270861	external/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.obj	27f74b83f1498fb1
+55	605	7813682470865719	external/glfw/src/CMakeFiles/glfw.dir/vulkan.c.obj	f402aaf5705996be
+74	609	7813682471050845	external/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.obj	5eacf4a0c85830f0
+101	612	7813682471320866	external/glfw/src/CMakeFiles/glfw.dir/win32_module.c.obj	b7665b0a134625f0
+112	616	7813682471435995	external/glfw/src/CMakeFiles/glfw.dir/win32_thread.c.obj	26e97e04cc78e90
+79	619	7813682471110863	external/glfw/src/CMakeFiles/glfw.dir/null_init.c.obj	43240fa6cffc19e7
+108	622	7813682471396014	external/glfw/src/CMakeFiles/glfw.dir/win32_time.c.obj	dddc60f26300ee
+129	626	7813682471606006	external/glfw/src/CMakeFiles/glfw.dir/win32_monitor.c.obj	4046f5fb15eb70d6
+90	629	7813682471210853	external/glfw/src/CMakeFiles/glfw.dir/null_window.c.obj	a54ee961e532b65e
+124	633	7813682471555997	external/glfw/src/CMakeFiles/glfw.dir/win32_joystick.c.obj	5eb2de72a017c25a
+67	636	7813682470986728	external/glfw/src/CMakeFiles/glfw.dir/egl_context.c.obj	605127ee612f4cfb
+61	639	7813682470925722	external/glfw/src/CMakeFiles/glfw.dir/window.c.obj	260ae13a269d3b4c
+134	643	7813682471656035	external/glfw/src/CMakeFiles/glfw.dir/win32_window.c.obj	f920ad8896e4193
+13	721	7813682470441243	CMakeFiles/glad.dir/external/glad/src/glad.c.obj	6d9cf4f99105a758
+643	742	7813682476750560	external/glfw/src/glfw3.lib	53a5477091cf8810
+721	774	7813682477529927	glad.lib	4a857cd45a3c0d1c
+561	1077	7813682475932488	CMakeFiles/OpenGLTemplate.dir/src/main.cpp.obj	e6d14717ab728a7f
+1078	1426	7813682481088713	OpenGLTemplate.exe	243ef5daa92e453c
