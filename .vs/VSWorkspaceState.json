@@ -7,11 +7,10 @@
   },
   "ExpandedNodes": [
     "",
-    "\\external",
-    "\\external\\imgui",
     "\\external\\imgui\\examples",
     "\\external\\imgui\\examples\\example_allegro5",
-    "\\src"
+    "\\src",
+    "\\src\\learnopengl"
   ],
   "SelectedNode": "\\src\\main.cpp",
   "PreviewInSolutionExplorer": false

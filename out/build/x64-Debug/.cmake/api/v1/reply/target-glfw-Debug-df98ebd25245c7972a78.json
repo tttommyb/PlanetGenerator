@@ -152,35 +152,35 @@
 			[
 				{
 					"backtrace" : 8,
-					"path" : "C:/dev/PlanetGenerator/external/glad/include"
+					"path" : "D:/PlanetGenerator/external/glad/include"
 				},
 				{
 					"backtrace" : 8,
-					"path" : "C:/dev/PlanetGenerator/external/glm"
+					"path" : "D:/PlanetGenerator/external/glm"
 				},
 				{
 					"backtrace" : 8,
-					"path" : "C:/dev/PlanetGenerator/external/imgui"
+					"path" : "D:/PlanetGenerator/external/imgui"
 				},
 				{
 					"backtrace" : 8,
-					"path" : "C:/dev/PlanetGenerator/external/stb"
+					"path" : "D:/PlanetGenerator/external/stb"
 				},
 				{
 					"backtrace" : 8,
-					"path" : "C:/dev/PlanetGenerator/src"
+					"path" : "D:/PlanetGenerator/src"
 				},
 				{
 					"backtrace" : 9,
-					"path" : "C:/dev/PlanetGenerator/external/glfw/include"
+					"path" : "D:/PlanetGenerator/external/glfw/include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "C:/dev/PlanetGenerator/external/glfw/src"
+					"path" : "D:/PlanetGenerator/external/glfw/src"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "C:/dev/PlanetGenerator/out/build/x64-Debug/external/glfw/src"
+					"path" : "D:/PlanetGenerator/out/build/x64-Debug/external/glfw/src"
 				}
 			],
 			"language" : "C",
@@ -234,7 +234,7 @@
 		],
 		"prefix" : 
 		{
-			"path" : "C:/dev/PlanetGenerator/out/install/x64-Debug"
+			"path" : "D:/PlanetGenerator/out/install/x64-Debug"
 		}
 	},
 	"name" : "glfw",
