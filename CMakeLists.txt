@@ -17,11 +17,11 @@ include_directories(
 add_subdirectory(external/glfw)
 
 # GLAD
-add_library(glad external/glad/src/glad.c  "src/learnopengl/Shader.h")
+add_library(glad external/glad/src/glad.c   "src/Shader.h")
 target_include_directories(glad PUBLIC external/glad/include)
 
 # Source files
 file(GLOB SRC src/*.cpp)
 
-add_executable(${PROJECT_NAME} ${SRC}  "src/learnopengl/Shader.h")
+add_executable(${PROJECT_NAME} ${SRC}   "src/Shader.h")
 target_link_libraries(${PROJECT_NAME} glfw glad)
