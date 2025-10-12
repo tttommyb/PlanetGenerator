@@ -7,14 +7,7 @@
   },
   "ExpandedNodes": [
     "",
-    "\\external\\imgui",
-    "\\external\\imgui\\examples",
-    "\\external\\imgui\\examples\\example_allegro5",
-    "\\out",
-    "\\out\\build",
-    "\\src",
-    "\\src\\Shaders"
+    "\\src"
   ],
-  "SelectedNode": "\\out\\build",
   "PreviewInSolutionExplorer": false
 }
