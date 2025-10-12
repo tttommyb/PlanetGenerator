@@ -57,6 +57,14 @@ build CMakeFiles\glad.dir\external\glad\src\glad.c.obj: C_COMPILER__glad_unscann
   TARGET_COMPILE_PDB = CMakeFiles\glad.dir\glad.pdb
   TARGET_PDB = glad.pdb
 
+build CMakeFiles\glad.dir\src\stb_image.cpp.obj: CXX_COMPILER__glad_unscanned_Debug C$:\dev\PlanetGenerator\src\stb_image.cpp || cmake_object_order_depends_target_glad
+  FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17
+  INCLUDES = -IC:\dev\PlanetGenerator\external\glad\include -IC:\dev\PlanetGenerator\external\glm -IC:\dev\PlanetGenerator\external\imgui -IC:\dev\PlanetGenerator\external\stb -IC:\dev\PlanetGenerator\src
+  OBJECT_DIR = CMakeFiles\glad.dir
+  OBJECT_FILE_DIR = CMakeFiles\glad.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\glad.dir\glad.pdb
+  TARGET_PDB = glad.pdb
+
 
 # =============================================================================
 # Link build statements for STATIC_LIBRARY target glad
@@ -65,8 +73,8 @@ build CMakeFiles\glad.dir\external\glad\src\glad.c.obj: C_COMPILER__glad_unscann
 #############################################
 # Link the static library glad.lib
 
-build glad.lib: C_STATIC_LIBRARY_LINKER__glad_Debug CMakeFiles\glad.dir\external\glad\src\glad.c.obj
-  LANGUAGE_COMPILE_FLAGS = /DWIN32 /D_WINDOWS /W3 /MDd /Zi /Ob0 /Od /RTC1
+build glad.lib: CXX_STATIC_LIBRARY_LINKER__glad_Debug CMakeFiles\glad.dir\external\glad\src\glad.c.obj CMakeFiles\glad.dir\src\stb_image.cpp.obj
+  LANGUAGE_COMPILE_FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1
   LINK_FLAGS = /machine:x64
   OBJECT_DIR = CMakeFiles\glad.dir
   POST_BUILD = cd .
@@ -92,6 +100,14 @@ build CMakeFiles\OpenGLTemplate.dir\src\main.cpp.obj: CXX_COMPILER__OpenGLTempla
   TARGET_COMPILE_PDB = CMakeFiles\OpenGLTemplate.dir\
   TARGET_PDB = OpenGLTemplate.pdb
 
+build CMakeFiles\OpenGLTemplate.dir\src\stb_image.cpp.obj: CXX_COMPILER__OpenGLTemplate_unscanned_Debug C$:\dev\PlanetGenerator\src\stb_image.cpp || cmake_object_order_depends_target_OpenGLTemplate
+  FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1 -std:c++17
+  INCLUDES = -IC:\dev\PlanetGenerator\external\glad\include -IC:\dev\PlanetGenerator\external\glm -IC:\dev\PlanetGenerator\external\imgui -IC:\dev\PlanetGenerator\external\stb -IC:\dev\PlanetGenerator\src -IC:\dev\PlanetGenerator\external\glfw\include
+  OBJECT_DIR = CMakeFiles\OpenGLTemplate.dir
+  OBJECT_FILE_DIR = CMakeFiles\OpenGLTemplate.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\OpenGLTemplate.dir\
+  TARGET_PDB = OpenGLTemplate.pdb
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target OpenGLTemplate
@@ -100,7 +116,7 @@ build CMakeFiles\OpenGLTemplate.dir\src\main.cpp.obj: CXX_COMPILER__OpenGLTempla
 #############################################
 # Link the executable OpenGLTemplate.exe
 
-build OpenGLTemplate.exe: CXX_EXECUTABLE_LINKER__OpenGLTemplate_Debug CMakeFiles\OpenGLTemplate.dir\src\main.cpp.obj | external\glfw\src\glfw3.lib glad.lib || external\glfw\src\glfw3.lib glad.lib
+build OpenGLTemplate.exe: CXX_EXECUTABLE_LINKER__OpenGLTemplate_Debug CMakeFiles\OpenGLTemplate.dir\src\main.cpp.obj CMakeFiles\OpenGLTemplate.dir\src\stb_image.cpp.obj | external\glfw\src\glfw3.lib glad.lib || external\glfw\src\glfw3.lib glad.lib
   FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Zi /Ob0 /Od /RTC1
   LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console
   LINK_LIBRARIES = external\glfw\src\glfw3.lib  glad.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib

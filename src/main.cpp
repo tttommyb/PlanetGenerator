@@ -3,12 +3,16 @@
 #include <iostream>
 #include "Shader.h"
 #include <filesystem>
+#include "stb_image.h"
+
+void processInput(GLFWwindow* window);
 
 float vertices[] = {
-    0.5f,  0.5f, 0.0f,   // top right     (index 0)
-    0.5f, -0.5f, 0.0f,   // bottom right  (index 1)
-   -0.5f, -0.5f, 0.0f,   // bottom left   (index 2)
-   -0.5f, 0.5f, 0.0f,   // top left   (index 3)
+    //Positions          //Colors            //text coords
+    0.5f,  0.5f, 0.0f,   1.0f, 0.0f , 0.0f,  1.0f, 1.0f, // top right     (index 0)
+    0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right  (index 1)
+    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f, // bottom left   (index 2)
+   -0.5f, 0.5f, 0.0f,    1.0f, 1.0f, 0.0f,    0.0f, 1.0f// top left (index 3)
 };
 
 unsigned int indices[] = {
@@ -16,7 +20,16 @@ unsigned int indices[] = {
     1, 2, 3    // second triangle
 };
 
+float texCoords[] = {
+    1.0f, 1.0f,   // top-center corner
+    0.0f, 0.0f,  // lower-left corner  
+    1.0f, 0.0f,  // lower-right corner
+    0.0f, 1.0f   // top-center corner
+};
 
+float yOffset = 0.0;
+float xOffset = 0.0;
+float alpha = 0.2f;
 
 int main() {
     if (!glfwInit()) {
@@ -61,23 +74,88 @@ int main() {
 
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), 0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), 0);
     glEnableVertexAttribArray(0);
 
+    ourShader.use();
+
+    ourShader.setFloat("xOffset", xOffset);
+    ourShader.setFloat("yOffset", yOffset);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+
+    int width, height, nrChannels;
+    unsigned char* data = stbi_load("../../../src/container.jpg", &width,  &height, &nrChannels, 0);
+
+    unsigned int texture1;
+
+    if (data) 
+    {
+        glGenTextures(1, &texture1);
+        glBindTexture(GL_TEXTURE_2D, texture1);
+
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+
+    }
+    else 
+    {
+        std::cout << "Unable to compile texture";
+    }
+
+    stbi_set_flip_vertically_on_load(true);
+
+    unsigned int texture2;
+    data = stbi_load("../../../src/awesomeface.png", &width, &height, &nrChannels, 0);
+
+    if (data)
+    {
+        glGenTextures(1, &texture2);
+        glBindTexture(GL_TEXTURE_2D, texture2);
+
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+
+    }
+    else
+    {
+        std::cout << "Unable to compile texture";
+    }
+
+
+
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
+
+    stbi_image_free(data);
+
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+  
+    ourShader.use();
+    ourShader.setInt("texture1", 0);
+    ourShader.setInt("texture2", 1);
 
     while (!glfwWindowShouldClose(window)) {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
+        processInput(window);
+
         ourShader.use();
 
-        float greenValue = sin(glfwGetTime())/2 + 0.5f;
-        
-        ourShader.setFloat("red", 0.0f);
-        ourShader.setFloat("green", greenValue);
-        ourShader.setFloat("blue", 0.0f);
-
-        
+        ourShader.setFloat("alpha", alpha);
+  
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture1);
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, texture2);
 
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
@@ -88,6 +166,27 @@ int main() {
     }
     glfwTerminate();
     return 0;
+}
+
+
+void processInput(GLFWwindow* window)
+{
+    if(glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+    {
+        if (alpha < 1)
+        {
+            alpha += 0.001f;
+        }
+        
+    }
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+    {
+        if (alpha > 0)
+        {
+            alpha -= 0.001f;
+        }
+
+    }
 }
 
     //int  success;
