@@ -8,14 +8,14 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-void processInput(GLFWwindow* window);
+
 
 float vertices[] = {
     //Positions          //Colors            //text coords
-    0.5f,  0.5f, 0.0f,   1.0f, 0.0f , 0.0f,  1.0f, 1.0f, // top right     (index 0)
+    0.5f,  0.5f, 0.0f,   1.0f, 0.0f , 0.0f,  1.0f, 1.0f, // top right    (index 0)
     0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right  (index 1)
-    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f, // bottom left   (index 2)
-   -0.5f, 0.5f, 0.0f,    1.0f, 1.0f, 0.0f,    0.0f, 1.0f// top left (index 3)
+    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,  0.0f, 0.0f, // bottom left   (index 2)
+    -0.5f, 0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 1.0f, // top left   (index 2)
 };
 
 unsigned int indices[] = {
@@ -55,7 +55,7 @@ int main() {
 
     std::cout << "Current path is " << std::filesystem::current_path()<< std::endl;
 
-    Shader ourShader("../../../src/Shaders/shader.vs", "../../../src/Shaders/shader.fs");
+    Shader ourShader("../../../Data/Shaders/shader.vs", "../../../Data/Shaders/shader.fs");
 
     
     glViewport(0, 0, 800, 600);
@@ -153,38 +153,27 @@ int main() {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        processInput(window);
 
         ourShader.use();
 
         ourShader.setFloat("alpha", sin(float(glfwGetTime())) - 0.5);
-  
-        //Translation
-        glm::mat4 trans = glm::mat4(1.0f);
-        trans = glm::translate(trans, glm::vec3(0.5f, sin(float(glfwGetTime())), 0.0f));
-        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, 2.0f));
-
-        unsigned int transformLoc = glGetUniformLocation(ourShader.ID, "transform");
-        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
-
+ 
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, texture1);
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, texture2);
 
         glBindVertexArray(VAO);
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+       
+        unsigned int transformLoc = glGetUniformLocation(ourShader.ID, "transform");
 
-        //Translation
-        trans = glm::mat4(1.0f);
-        trans = glm::translate(trans, glm::vec3(-0.5f, 0.5f, 0.0f));
-        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, -2.0f));
-
-        transformLoc = glGetUniformLocation(ourShader.ID, "transform");
+        glm::mat4 trans = glm::mat4(1);
+        trans = glm::translate(trans, glm::vec3(0, 0.5, 0));
         glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
 
-
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+
         glBindVertexArray(0);
 
         glfwSwapBuffers(window);
@@ -193,7 +182,3 @@ int main() {
     glfwTerminate();
     return 0;
 }
-
-
-
-    
