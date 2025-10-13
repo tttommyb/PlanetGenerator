@@ -7,52 +7,12 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <list>
 
+std::list<glm::vec3>* points = new std::list<glm::vec3>();
 
+float* vertices;
 
-float vertices[] = {
-    -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-     0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-    -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-
-    -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f,  0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f
-};
 
 
 glm::vec3 cubePositions[] = {
@@ -83,6 +43,8 @@ float texCoords[] = {
 float yOffset = 0.0;
 float xOffset = 0.0;
 float alpha = 0.2f;
+ 
+int subdivisions = 2;
 
 int main() {
     if (!glfwInit()) {
@@ -119,7 +81,7 @@ int main() {
     glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices.), vertices, GL_STATIC_DRAW);
 
     unsigned int EBO;
     glGenBuffers(1, &EBO);
@@ -267,4 +229,45 @@ int main() {
     }
     glfwTerminate();
     return 0;
+}
+
+
+void cubeGeneration() 
+{
+    float spacing = 2 / subdivisions;
+
+    for(float z = -0.5; z < 0.5; z += 1)
+    {
+        for (int x = 0; x < subdivisions; x++)
+        {
+            for (int y = 0; y < subdivisions; y++)\
+            {
+                glm::vec3 position = glm::vec3(x * spacing, y * spacing, z);
+                points->push_back(position);
+            }
+        }
+    }
+    for (float x = -0.5; x < 0.5; x += 1)
+    {
+        for (int z = 0; z < subdivisions; z++)
+        {
+            for (int y = 0; y < subdivisions; y++)\
+            {
+                glm::vec3 position = glm::vec3(x , y * spacing, z * spacing);
+                points->push_back(position);
+            }
+        }
+    }
+    for (float y = -0.5; y < 0.5; y += 1)
+    {
+        for (int x = 0; x < subdivisions; x++)
+        {
+            for (int z = 0; z < subdivisions; z++)\
+            {
+                glm::vec3 position = glm::vec3(x * spacing, y, z * spacing);
+                points->push_back(position);
+            }
+        }
+    }
+   
 }

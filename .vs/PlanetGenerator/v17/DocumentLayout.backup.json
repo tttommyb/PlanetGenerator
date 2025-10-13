@@ -48,7 +48,7 @@
               "RelativeDocumentMoniker": "src\\main.cpp",
               "ToolTip": "C:\\dev\\PlanetGenerator\\src\\main.cpp",
               "RelativeToolTip": "src\\main.cpp",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAPkAAAA+AAAAAAAAAA==",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAAFsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-10-05T12:22:29.813Z",
               "IsPinned": true,
@@ -68,8 +68,7 @@
               "RelativeToolTip": "Data\\Shaders\\shader.fs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-10-08T16:24:33.841Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:24:33.841Z"
             },
             {
               "$type": "Document",
@@ -81,8 +80,7 @@
               "RelativeToolTip": "Data\\Shaders\\shader.vs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-10-08T16:24:22.159Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:24:22.159Z"
             },
             {
               "$type": "Document",
@@ -94,8 +92,7 @@
               "RelativeToolTip": "CMakeLists.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-10-05T12:22:03.16Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-05T12:22:03.16Z"
             },
             {
               "$type": "Document",
@@ -107,8 +104,7 @@
               "RelativeToolTip": "src\\stb_image.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-12T14:03:17.884Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-12T14:03:17.884Z"
             },
             {
               "$type": "Document",
@@ -120,8 +116,7 @@
               "RelativeToolTip": "src\\Shader.h",
               "ViewState": "AgIAABAAAAAAAAAAAAAAAGsAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-08T16:09:26.72Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:09:26.72Z"
             },
             {
               "$type": "Document",

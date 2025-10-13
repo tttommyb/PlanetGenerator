@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\dev\\PlanetGenerator\\external\\glfw\\src\\wgl_context.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:external\\glfw\\src\\wgl_context.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\dev\\PlanetGenerator\\Data\\Shaders\\shader.vs||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Data\\Shaders\\shader.vs||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
@@ -48,7 +52,7 @@
               "RelativeDocumentMoniker": "src\\main.cpp",
               "ToolTip": "C:\\dev\\PlanetGenerator\\src\\main.cpp",
               "RelativeToolTip": "src\\main.cpp",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAPkAAAA+AAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAFMAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-10-05T12:22:29.813Z",
               "IsPinned": true,
@@ -60,7 +64,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
+              "Title": "wgl_context.c",
+              "DocumentMoniker": "C:\\dev\\PlanetGenerator\\external\\glfw\\src\\wgl_context.c",
+              "RelativeDocumentMoniker": "external\\glfw\\src\\wgl_context.c",
+              "ToolTip": "C:\\dev\\PlanetGenerator\\external\\glfw\\src\\wgl_context.c",
+              "RelativeToolTip": "external\\glfw\\src\\wgl_context.c",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAEkBAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-13T20:12:45.565Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "shader.fs",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\Data\\Shaders\\shader.fs",
               "RelativeDocumentMoniker": "Data\\Shaders\\shader.fs",
@@ -68,12 +85,11 @@
               "RelativeToolTip": "Data\\Shaders\\shader.fs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-10-08T16:24:33.841Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:24:33.841Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "shader.vs",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\Data\\Shaders\\shader.vs",
               "RelativeDocumentMoniker": "Data\\Shaders\\shader.vs",
@@ -81,12 +97,11 @@
               "RelativeToolTip": "Data\\Shaders\\shader.vs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-10-08T16:24:22.159Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:24:22.159Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "CMakeLists.txt",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\CMakeLists.txt",
               "RelativeDocumentMoniker": "CMakeLists.txt",
@@ -94,12 +109,11 @@
               "RelativeToolTip": "CMakeLists.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-10-05T12:22:03.16Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-05T12:22:03.16Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "stb_image.cpp",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\src\\stb_image.cpp",
               "RelativeDocumentMoniker": "src\\stb_image.cpp",
@@ -107,12 +121,11 @@
               "RelativeToolTip": "src\\stb_image.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-12T14:03:17.884Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-12T14:03:17.884Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Shader.h",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\src\\Shader.h",
               "RelativeDocumentMoniker": "src\\Shader.h",
@@ -120,12 +133,11 @@
               "RelativeToolTip": "src\\Shader.h",
               "ViewState": "AgIAABAAAAAAAAAAAAAAAGsAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-08T16:09:26.72Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-08T16:09:26.72Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "CMakeLists.txt",
               "DocumentMoniker": "C:\\dev\\PlanetGenerator\\CMakeLists.txt",
               "RelativeDocumentMoniker": "CMakeLists.txt",
