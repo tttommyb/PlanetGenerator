@@ -6,5 +6,5 @@ uniform sampler2D texture2;
 uniform float alpha;
 void main()
 {
-   FragColor =  mix(texture(texture1, texCoord), texture(texture2, vec2( texCoord.x, texCoord.y)), 0.2);
+   FragColor = vec4(1.0, 1.0, 0.5, 1.0);
 }

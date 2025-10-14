@@ -13,32 +13,7 @@ std::list<glm::vec3>* points = new std::list<glm::vec3>();
 
 float* vertices;
 
-
-
-glm::vec3 cubePositions[] = {
-    glm::vec3(0.0f,  0.0f,  0.0f),
-    glm::vec3(2.0f,  5.0f, -15.0f),
-    glm::vec3(-1.5f, -2.2f, -2.5f),
-    glm::vec3(-3.8f, -2.0f, -12.3f),
-    glm::vec3(2.4f, -0.4f, -3.5f),
-    glm::vec3(-1.7f,  3.0f, -7.5f),
-    glm::vec3(1.3f, -2.0f, -2.5f),
-    glm::vec3(1.5f,  2.0f, -2.5f),
-    glm::vec3(1.5f,  0.2f, -1.5f),
-    glm::vec3(-1.3f,  1.0f, -1.5f)
-};
-
-unsigned int indices[] = {
-    0, 1, 3,   // first triangle
-    1, 2, 3    // second triangle
-};
-
-float texCoords[] = {
-    1.0f, 1.0f,   // top-center corner
-    0.0f, 0.0f,  // lower-left corner  
-    1.0f, 0.0f,  // lower-right corner
-    0.0f, 1.0f   // top-center corner
-};
+void cubeGeneration();
 
 float yOffset = 0.0;
 float xOffset = 0.0;
@@ -69,6 +44,20 @@ int main() {
 
     Shader ourShader("../../../Data/Shaders/shader.vs", "../../../Data/Shaders/shader.fs");
 
+    cubeGeneration();
+    vertices = new float[points->size() * 3];
+
+    int i = 0;
+    for (glm::vec3 point : *points)
+    {
+        vertices[i] = point.x;
+        vertices[i + 1] = point.y;
+        vertices[i + 2] = point.z;
+
+        i += 3;
+        std::cout << i << std::endl;
+    }
+    delete points;
     
     glViewport(0, 0, 800, 600);
 
@@ -81,15 +70,9 @@ int main() {
     glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices.), vertices, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
-    unsigned int EBO;
-    glGenBuffers(1, &EBO);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), 0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), 0);
     glEnableVertexAttribArray(0);
 
     ourShader.use();
@@ -97,72 +80,16 @@ int main() {
     ourShader.setFloat("xOffset", xOffset);
     ourShader.setFloat("yOffset", yOffset);
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-
-    int width, height, nrChannels;
-    unsigned char* data = stbi_load("../../../src/container.jpg", &width,  &height, &nrChannels, 0);
-
-    unsigned int texture1;
-
-    if (data) 
-    {
-        glGenTextures(1, &texture1);
-        glBindTexture(GL_TEXTURE_2D, texture1);
-
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-
-    }
-    else 
-    {
-        std::cout << "Unable to compile texture";
-    }
-
-    stbi_set_flip_vertically_on_load(true);
-
-    unsigned int texture2;
-    data = stbi_load("../../../src/awesomeface.png", &width, &height, &nrChannels, 0);
-
-    if (data)
-    {
-        glGenTextures(1, &texture2);
-        glBindTexture(GL_TEXTURE_2D, texture2);
-
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-
-    }
-    else
-    {
-        std::cout << "Unable to compile texture";
-    }
-
-
-
-    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
-    glEnableVertexAttribArray(1);
-
-    stbi_image_free(data);
-  
     ourShader.use();
-    ourShader.setInt("texture1", 0);
-    ourShader.setInt("texture2", 1);
-
 
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::rotate(model, glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(0.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 
     int modelLoc = glGetUniformLocation(ourShader.ID, "model");
     glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
 
     glm::mat4 view = glm::mat4(1.0f);
-    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -50.0f));
+    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -20.0f));
 
     int viewLoc = glGetUniformLocation(ourShader.ID, "view");
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
@@ -182,45 +109,11 @@ int main() {
 
 
         ourShader.use();
-        ourShader.setFloat("alpha", sin(float(glfwGetTime())) + 0.5);
- 
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture1);
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, texture2);
-
+       
         glBindVertexArray(VAO);
       
-        glm::mat4 viewTrans = glm::mat4(1);
-        glm::vec3 camPos = glm::vec3(sin(glfwGetTime() /2) * 30, 0.0, cos(glfwGetTime()/2) * 30);
-        viewTrans = glm::translate(viewTrans, camPos);
-        viewTrans = glm::lookAt(
-            camPos,  // camera position moving in a circle
-            glm::vec3(0.0f, 0.0f, 0.0f),  // look at the origin
-            glm::vec3(0.0f, 1.0f, 0.0f)   // up direction
-        );
 
-
-        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(viewTrans));
-
-        for(int i = 0; i < 10; i++)
-        {
-            glm::vec3 position = cubePositions[i];
-
-            glm::mat4 modelTrans = glm::mat4(1);
-           
-            modelTrans = glm::translate(modelTrans, position);
-            glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(modelTrans));
- 
-
-
-            glDrawArrays(GL_TRIANGLES, 0, 36);
-        }
-
-      
-
-        
-
+        glDrawArrays(GL_TRIANGLES, 0, points->size());
 
         glBindVertexArray(0);
 
@@ -234,40 +127,45 @@ int main() {
 
 void cubeGeneration() 
 {
-    float spacing = 2 / subdivisions;
+    subdivisions++;
+    float spacing = 2 / (subdivisions);
+    glm::vec3* position;
 
-    for(float z = -0.5; z < 0.5; z += 1)
+    for(float z = -0.5; z <= 0.5; z += 1)
     {
-        for (int x = 0; x < subdivisions; x++)
+       
+        for (int xz = 0; xz < subdivisions; xz++)
         {
-            for (int y = 0; y < subdivisions; y++)\
+            for (int yz = 0; yz < subdivisions; yz++)
             {
-                glm::vec3 position = glm::vec3(x * spacing, y * spacing, z);
-                points->push_back(position);
+                points->push_back(glm::vec3((xz * spacing) - 1, (yz * spacing) - 1, z));
             }
         }
     }
-    for (float x = -0.5; x < 0.5; x += 1)
+
+    for (float x = -0.5; x <= 0.5; x += 1)
     {
-        for (int z = 0; z < subdivisions; z++)
+        for (int zx = 0; zx < subdivisions; zx++)
         {
-            for (int y = 0; y < subdivisions; y++)\
+            for (int yx = 0; yx < subdivisions; yx++)
             {
-                glm::vec3 position = glm::vec3(x , y * spacing, z * spacing);
-                points->push_back(position);
+                points->push_back(glm::vec3(x, (yx * spacing) - 1, (zx * spacing) - 1));
             }
         }
     }
-    for (float y = -0.5; y < 0.5; y += 1)
+
+    for (float y = -0.5; y <= 0.5; y += 1)
     {
-        for (int x = 0; x < subdivisions; x++)
+        for (int xy = 0; xy < subdivisions; xy++)
         {
-            for (int z = 0; z < subdivisions; z++)\
+            for (int zy = 0; zy < subdivisions; zy++)
             {
-                glm::vec3 position = glm::vec3(x * spacing, y, z * spacing);
-                points->push_back(position);
+                points->push_back(glm::vec3((xy * spacing) - 1, y, (zy * spacing) - 1));
             }
         }
     }
+
+
+ 
    
 }

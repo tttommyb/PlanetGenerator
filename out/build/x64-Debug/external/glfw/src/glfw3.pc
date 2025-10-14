@@ -1,7 +1,7 @@
-prefix=C:/dev/PlanetGenerator/out/install/x64-Debug
+prefix=D:/PlanetGenerator/out/install/x64-Debug
 exec_prefix=${prefix}
-includedir=C:/dev/PlanetGenerator/out/install/x64-Debug/include
-libdir=C:/dev/PlanetGenerator/out/install/x64-Debug/lib
+includedir=D:/PlanetGenerator/out/install/x64-Debug/include
+libdir=D:/PlanetGenerator/out/install/x64-Debug/lib
 
 Name: GLFW
 Description: A multi-platform library for OpenGL, window and input

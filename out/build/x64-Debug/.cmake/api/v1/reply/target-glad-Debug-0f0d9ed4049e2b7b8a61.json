@@ -59,23 +59,23 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/glad/include"
+					"path" : "D:/PlanetGenerator/external/glad/include"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/glm"
+					"path" : "D:/PlanetGenerator/external/glm"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/imgui"
+					"path" : "D:/PlanetGenerator/external/imgui"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/stb"
+					"path" : "D:/PlanetGenerator/external/stb"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/src"
+					"path" : "D:/PlanetGenerator/src"
 				}
 			],
 			"language" : "C",
@@ -95,23 +95,23 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/glad/include"
+					"path" : "D:/PlanetGenerator/external/glad/include"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/glm"
+					"path" : "D:/PlanetGenerator/external/glm"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/imgui"
+					"path" : "D:/PlanetGenerator/external/imgui"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/external/stb"
+					"path" : "D:/PlanetGenerator/external/stb"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/dev/PlanetGenerator/src"
+					"path" : "D:/PlanetGenerator/src"
 				}
 			],
 			"language" : "CXX",

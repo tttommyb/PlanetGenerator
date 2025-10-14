@@ -115,21 +115,21 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "OpenGLTemplate::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-OpenGLTemplate-Debug-0393794cdcadf936cea4.json",
+					"jsonFile" : "target-OpenGLTemplate-Debug-dca7ed12db3cc1af1cdd.json",
 					"name" : "OpenGLTemplate",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "glad::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-glad-Debug-a042a6f231eb20d825ea.json",
+					"jsonFile" : "target-glad-Debug-0f0d9ed4049e2b7b8a61.json",
 					"name" : "glad",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 2,
 					"id" : "glfw::@ca12bac854c2ac6b2230",
-					"jsonFile" : "target-glfw-Debug-39f4fd6c91ac427eeebb.json",
+					"jsonFile" : "target-glfw-Debug-df98ebd25245c7972a78.json",
 					"name" : "glfw",
 					"projectIndex" : 1
 				},
@@ -153,12 +153,12 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/dev/PlanetGenerator/out/build/x64-Debug",
-		"source" : "C:/dev/PlanetGenerator"
+		"build" : "D:/PlanetGenerator/out/build/x64-Debug",
+		"source" : "D:/PlanetGenerator"
 	},
 	"version" : 
 	{
 		"major" : 2,
-		"minor" : 7
+		"minor" : 8
 	}
 }
